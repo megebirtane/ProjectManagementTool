@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('https://cdn.jsdelivr.net/npm/geist@1.2.0/dist/fonts/geist-mono/GeistMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('https://cdn.jsdelivr.net/npm/geist@1.2.0/dist/fonts/geist-mono/GeistMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+}
+
+@theme {
+  /* Warm dark palette - not pure black, slight brown undertone */
+  --color-void: #08080a;
+  --color-bg: #0c0c0e;
+  --color-surface: #141416;
+  --color-surface-hover: #1a1a1d;
+  --color-elevated: #1e1e22;
+  --color-border: #2a2a2f;
+  --color-border-subtle: #1f1f24;
+
+  /* Text with warmth */
+  --color-text: #e8e6e3;
+  --color-text-secondary: #9d9a95;
+  --color-text-muted: #5c5955;
+
+  /* Amber accent - warm terminal glow */
+  --color-amber: #f0b429;
+  --color-amber-dim: #c99a2e;
+  --color-amber-glow: rgba(240, 180, 41, 0.15);
+
+  /* Status colors - muted, not screaming */
+  --color-idle: #6b7280;
+  --color-active: #d97706;
+  --color-done: #65a30d;
+
+  /* Priority colors */
+  --color-priority-high: #ef4444;
+  --color-priority-medium: #f0b429;
+  --color-priority-low: #6b7280;
+
+  --font-mono: 'Geist Mono', 'SF Mono', 'Cascadia Code', monospace;
+
+  /* Subtle grain */
+  --grain-opacity: 0.03;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+}
+
+/* Grain overlay - adds warmth and texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-amber);
+  color: var(--color-void);
+}
+
+/* Scrollbars - thin and subtle */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Focus states */
+:focus-visible {
+  outline: 1px solid var(--color-amber-dim);
+  outline-offset: 2px;
+}
+
+/* Input base styles */
+input, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* Button reset */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* Markdown prose styles */
+.prose-custom {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+.prose-custom > *:first-child {
+  margin-top: 0;
+}
+
+.prose-custom h1,
+.prose-custom h2,
+.prose-custom h3 {
+  color: var(--color-text);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+}
+
+.prose-custom h1 {
+  font-size: 1.25em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.prose-custom h2 { font-size: 1.1em; }
+.prose-custom h3 { font-size: 1em; color: var(--color-text-secondary); }
+
+.prose-custom p {
+  margin-bottom: 1.25em;
+}
+
+.prose-custom strong {
+  font-weight: 500;
+  color: var(--color-amber-dim);
+}
+
+.prose-custom em {
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.prose-custom a {
+  color: var(--color-amber);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-amber-dim);
+  transition: border-color 0.15s;
+}
+
+.prose-custom a:hover {
+  border-color: var(--color-amber);
+}
+
+.prose-custom code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  padding: 0.15em 0.4em;
+  border-radius: 2px;
+}
+
+.prose-custom pre {
+  background: var(--color-void);
+  border: 1px solid var(--color-border-subtle);
+  padding: 1em;
+  border-radius: 3px;
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+
+.prose-custom pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.prose-custom ul,
+.prose-custom ol {
+  padding-left: 1.25em;
+  margin-bottom: 1.25em;
+}
+
+.prose-custom li {
+  margin-bottom: 0.375em;
+}
+
+.prose-custom ul li::marker {
+  color: var(--color-text-muted);
+}
+
+.prose-custom ol li::marker {
+  color: var(--color-text-muted);
+}
+
+.prose-custom blockquote {
+  border-left: 2px solid var(--color-amber-dim);
+  padding-left: 1em;
+  margin: 1.5em 0;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.prose-custom hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-border-subtle), transparent);
+  margin: 2.5em 0;
+}
+
+.prose-custom table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.95em;
+}
+
+.prose-custom th,
+.prose-custom td {
+  border: 1px solid var(--color-border-subtle);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+
+.prose-custom th {
+  background: var(--color-surface);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.25s ease-out;
+}
